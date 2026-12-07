@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>约你去吃续福吗？🌶️</title>
-  <meta name="description" content="一份来自饭搭子的认真又馋人的续福约饭邀请，快点开选日子和菜！" />
-  <meta property="og:title" content="约你去吃续福吗？🌶️" />
-  <meta property="og:description" content="一份来自饭搭子的认真又馋人的续福约饭邀请，快点开选日子和菜！" />
+  <title>续福干饭通行证 · 两人局 🌶️</title>
+  <meta name="description" content="一份来自饭搭子的认真又馋人的续福约饭通行证，快点开挑 3 道菜和周几去！" />
+  <meta property="og:title" content="续福干饭通行证 · 两人局 🌶️" />
+  <meta property="og:description" content="一份来自饭搭子的认真又馋人的续福约饭通行证，快点开挑 3 道菜和周几去！" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌶️</text></svg>" />
   <style>
     :root {
-      --pink-50: #fff1f5;
-      --pink-100: #ffe4ec;
-      --pink-200: #fecdd8;
-      --coral-400: #ff6b81;
-      --coral-500: #ff4d6d;
-      --coral-600: #e11d48;
-      --purple-300: #c084fc;
-      --text-main: #1f2329;
-      --text-sub: #6b7280;
-      --text-muted: #9ca3af;
-      --border-soft: #ebeef5;
-      --card-bg: #ffffff;
+      --bg-paper: #fdf4e7;
+      --card-paper: #fffdf9;
+      --ink: #261b17;
+      --ink-sub: #6b5b53;
+      --ink-muted: #9a887e;
+      --chili: #ee4b3b;
+      --chili-dark: #d93829;
+      --chili-soft: #fff1ee;
+      --amber: #f59e0b;
+      --sticker-yellow: #fde047;
+      --line-soft: #e5d7c6;
+      --cream-chip: #fff6e8;
     }
 
     * {
@@ -35,8 +35,13 @@
       padding: 0;
       min-height: 100%;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
-      color: var(--text-main);
-      background: linear-gradient(160deg, #fff1f5 0%, #fce7f3 48%, #f3e8ff 100%);
+      color: var(--ink);
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(238, 75, 59, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 88% 85%, rgba(245, 158, 11, 0.14) 0%, transparent 44%),
+        radial-gradient(rgba(38, 27, 23, 0.085) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 18px 18px;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -46,9 +51,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px 16px;
-      padding-top: max(20px, env(safe-area-inset-top));
-      padding-bottom: max(24px, env(safe-area-inset-bottom));
+      padding: 22px 16px;
+      padding-top: max(22px, env(safe-area-inset-top));
+      padding-bottom: max(28px, env(safe-area-inset-bottom));
       position: relative;
       overflow-x: hidden;
     }
@@ -59,49 +64,155 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 50;
+      z-index: 60;
     }
 
-    .card {
+    /* Neo-Pop Bistro Ticket Card */
+    .ticket-card {
       width: 100%;
-      max-width: 400px;
-      background: var(--card-bg);
-      border-radius: 28px;
-      box-shadow: 0 18px 50px rgba(255, 105, 135, 0.14), 0 4px 14px rgba(0, 0, 0, 0.04);
-      padding: 28px 22px 28px;
+      max-width: 410px;
+      background: var(--card-paper);
+      border-radius: 26px;
+      border: 2px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink), 0 20px 44px rgba(232, 69, 60, 0.12);
       position: relative;
-      overflow: hidden;
       z-index: 10;
     }
 
-    .top-bar-wrap {
-      position: absolute;
-      top: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 72px;
-      height: 4px;
-      background: #f3f4f6;
-      border-radius: 999px;
-      overflow: hidden;
+    .ticket-head {
+      padding: 14px 20px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .top-bar-fill {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, var(--coral-400) 0%, var(--purple-300) 100%);
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--chili);
+      border: 1.5px solid var(--ink);
+      display: inline-block;
+    }
+
+    .status-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
       border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: var(--sticker-yellow);
+      color: var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      white-space: nowrap;
+    }
+
+    .status-badge.active {
+      background: var(--chili);
+      color: #ffffff;
+    }
+
+    .status-badge.done {
+      background: #86efac;
+      color: var(--ink);
+    }
+
+    /* Perforated Ticket Divider with Side Notches */
+    .ticket-divider {
+      position: relative;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+    }
+
+    .ticket-perforation {
+      width: 100%;
+      border-top: 2px dashed var(--line-soft);
+    }
+
+    .notch {
+      position: absolute;
+      top: 50%;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--bg-paper);
+      border: 2px solid var(--ink);
+      transform: translateY(-50%);
+      z-index: 3;
+    }
+
+    .notch-left {
+      left: -13px;
+      clip-path: inset(-2px -2px -2px 11px);
+    }
+
+    .notch-right {
+      right: -13px;
+      clip-path: inset(-2px 11px -2px -2px);
+    }
+
+    .notch-mask-left,
+    .notch-mask-right {
+      position: absolute;
+      top: 50%;
+      width: 6px;
+      height: 18px;
+      background: var(--bg-paper);
+      transform: translateY(-50%);
+      z-index: 2;
+    }
+
+    .notch-mask-left { left: -4px; }
+    .notch-mask-right { right: -4px; }
+
+    /* Progress Bar below perforation */
+    .progress-track {
+      margin: 0 20px;
+      height: 5px;
+      border-radius: 999px;
+      background: #f3e9dc;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .progress-track.visible {
+      opacity: 1;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--chili) 0%, var(--amber) 100%);
       transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    .ticket-body {
+      padding: 16px 20px 24px;
+    }
+
     .stage-enter {
-      animation: stageIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: stageIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes stageIn {
       from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(8px);
       }
       to {
         opacity: 1;
@@ -111,81 +222,100 @@
 
     .center-box {
       text-align: center;
-      padding-top: 10px;
+      padding-top: 4px;
     }
 
-    /* Hero emoji badge */
-    .avatar-wrap {
+    /* Hero Sticker Emblem */
+    .emblem-wrap {
       position: relative;
-      width: 82px;
-      height: 82px;
-      margin: 8px auto 18px;
+      width: 88px;
+      height: 88px;
+      margin: 6px auto 16px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .avatar-halo {
-      width: 82px;
-      height: 82px;
+    .emblem-circle {
+      width: 84px;
+      height: 84px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #fff5f7 0%, #ffe0e8 100%);
-      border: 4px solid #fff8fa;
-      box-shadow: 0 8px 20px rgba(255, 107, 129, 0.14);
+      background: #fff4de;
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 42px;
-      line-height: 1;
+      font-size: 40px;
+      transform: rotate(-4deg);
+      position: relative;
       user-select: none;
     }
 
-    .avatar-float {
+    .emblem-circle::after {
+      content: "";
       position: absolute;
-      top: -4px;
-      right: -8px;
-      font-size: 18px;
-      line-height: 1;
-      animation: floatIcon 2.4s ease-in-out infinite;
-      user-select: none;
+      inset: 5px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(238, 75, 59, 0.45);
+      pointer-events: none;
     }
 
-    @keyframes floatIcon {
-      0%, 100% { transform: translateY(0) rotate(-6deg); }
-      50% { transform: translateY(-5px) rotate(8deg); }
+    .emblem-sticker {
+      position: absolute;
+      top: -6px;
+      right: -22px;
+      background: var(--sticker-yellow);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      transform: rotate(8deg);
+      white-space: nowrap;
+      user-select: none;
+      animation: stickerBob 2.6s ease-in-out infinite;
+    }
+
+    @keyframes stickerBob {
+      0%, 100% { transform: rotate(8deg) translateY(0); }
+      50% { transform: rotate(5deg) translateY(-3px); }
     }
 
     .pill-tag {
       display: inline-block;
-      background: var(--pink-50);
-      color: var(--coral-500);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 6px 16px;
+      background: var(--chili-soft);
+      color: var(--chili-dark);
+      border: 1.5px solid #f8b4ac;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 14px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       letter-spacing: 0.02em;
     }
 
     .hero-title {
-      margin: 0 0 12px;
+      margin: 0 0 10px;
       font-size: 27px;
-      font-weight: 800;
-      line-height: 1.32;
-      color: var(--text-main);
-      letter-spacing: -0.015em;
+      font-weight: 900;
+      line-height: 1.3;
+      color: var(--ink);
+      letter-spacing: -0.02em;
       white-space: pre-line;
     }
 
     .hero-sub {
-      margin: 0 auto 26px;
-      max-width: 300px;
+      margin: 0 auto 22px;
+      max-width: 310px;
       font-size: 14px;
       line-height: 1.65;
-      color: var(--text-sub);
+      color: var(--ink-sub);
     }
 
-    /* Buttons */
+    /* Tactile Pop Buttons */
     .btn-stack {
       display: flex;
       flex-direction: column;
@@ -194,39 +324,44 @@
     }
 
     .btn {
-      border: none;
+      border: 2px solid var(--ink);
       outline: none;
       cursor: pointer;
       font-family: inherit;
       touch-action: manipulation;
-      transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.16s ease;
       user-select: none;
-    }
-
-    .btn:active {
-      transform: scale(0.97);
     }
 
     .btn-primary {
       width: 100%;
-      max-width: 240px;
+      max-width: 260px;
       padding: 13px 20px;
       border-radius: 16px;
-      background: linear-gradient(135deg, var(--coral-400) 0%, var(--coral-500) 100%);
+      background: var(--chili);
       color: #ffffff;
       font-size: 16px;
-      font-weight: 700;
-      box-shadow: 0 10px 22px rgba(255, 77, 109, 0.28);
+      font-weight: 800;
+      box-shadow: 0 4px 0 var(--ink);
       display: inline-flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary.stacked {
+      flex-direction: column;
       gap: 4px;
+      padding: 12px 20px;
+    }
+
+    .btn-primary:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--ink);
     }
 
     .btn-primary.full {
       max-width: 100%;
-      flex-direction: row;
       padding: 14px 20px;
     }
 
@@ -234,23 +369,30 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.24);
-      font-size: 12px;
-      line-height: 1.2;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.25;
     }
 
     .btn-secondary {
       width: 100%;
-      max-width: 240px;
-      padding: 12px 18px;
+      max-width: 260px;
+      padding: 11px 18px;
       border-radius: 16px;
-      background: #ffffff;
-      border: 1.5px solid #e5e7eb;
-      color: #4b5563;
-      font-size: 15px;
-      font-weight: 600;
+      background: var(--card-paper);
+      color: var(--ink);
+      font-size: 14.5px;
+      font-weight: 700;
+      box-shadow: 0 3px 0 rgba(38, 27, 23, 0.18);
+    }
+
+    .btn-secondary:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(38, 27, 23, 0.18);
     }
 
     .btn-secondary.full {
@@ -258,57 +400,248 @@
     }
 
     .btn-text-link {
+      border: none;
       background: transparent;
-      color: var(--coral-500);
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 8px 12px;
-      margin-top: 4px;
+      color: var(--chili-dark);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 10px;
+      margin-top: 2px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
-    /* Planning header */
+    /* Step Headers */
     .step-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .back-btn {
-      background: #f9fafb;
-      border: 1px solid #eceef2;
-      color: var(--text-sub);
+      background: var(--cream-chip);
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
       border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 12.5px;
-      font-weight: 600;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
       touch-action: manipulation;
+      font-family: inherit;
+      box-shadow: 2px 2px 0 rgba(38, 27, 23, 0.14);
+    }
+
+    .back-btn:active {
+      transform: translateY(1px);
     }
 
     .step-badge {
-      background: var(--pink-50);
-      color: var(--coral-500);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 11px;
+      background: var(--ink);
+      color: var(--sticker-yellow);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
       border-radius: 999px;
+      letter-spacing: 0.04em;
     }
 
     .step-title {
-      margin: 0 0 6px;
+      margin: 0 0 5px;
       font-size: 21px;
-      font-weight: 800;
-      color: var(--text-main);
+      font-weight: 900;
+      color: var(--ink);
       line-height: 1.3;
     }
 
     .step-desc {
-      margin: 0 0 16px;
+      margin: 0 0 12px;
       font-size: 13px;
-      color: var(--text-sub);
+      color: var(--ink-sub);
       line-height: 1.5;
+    }
+
+    /* 3-Slot Tray & Smart Combo */
+    .tray-box {
+      background: #fff8ee;
+      border: 1.5px solid var(--ink);
+      border-radius: 16px;
+      padding: 10px 11px;
+      margin-bottom: 12px;
+    }
+
+    .tray-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .tray-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .combo-btn {
+      background: var(--sticker-yellow);
+      border: 1.5px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+      touch-action: manipulation;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .combo-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .tray-slots {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .tray-slot {
+      border-radius: 10px;
+      padding: 6px 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.25;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      word-break: keep-all;
+    }
+
+    .tray-slot.empty {
+      border: 1.5px dashed #d6c3ad;
+      color: var(--ink-muted);
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .tray-slot.filled {
+      border: 1.5px solid var(--chili);
+      background: var(--chili-soft);
+      color: var(--chili-dark);
+      cursor: pointer;
+      gap: 3px;
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    /* Category Filter Tabs */
+    .cat-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .cat-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-tab {
+      border: 1.5px solid var(--line-soft);
+      background: #ffffff;
+      color: var(--ink-sub);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-family: inherit;
+      touch-action: manipulation;
+      transition: all 0.14s ease;
+    }
+
+    .cat-tab.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    /* Dish Grid & Option Cards */
+    .dish-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      max-height: 315px;
+      overflow-y: auto;
+      padding: 2px 3px 4px 1px;
+    }
+
+    .dish-card {
+      border: 1.5px solid var(--line-soft);
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 10px 10px 9px;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.14s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-family: inherit;
+    }
+
+    .dish-card:active {
+      transform: scale(0.97);
+    }
+
+    .dish-card.selected {
+      border: 2px solid var(--chili);
+      background: var(--chili-soft);
+      box-shadow: 3px 3px 0 var(--chili);
+    }
+
+    .dish-card .opt-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.3;
+      padding-right: 14px;
+    }
+
+    .dish-card .opt-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+
+    .dish-card.selected .opt-sub {
+      color: var(--chili-dark);
+    }
+
+    .stamp-check {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: var(--chili);
+      color: #ffffff;
+      font-size: 9.5px;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 6px;
+      transform: rotate(6deg);
     }
 
     .section-label {
@@ -316,22 +649,15 @@
       align-items: center;
       justify-content: space-between;
       font-size: 13px;
-      font-weight: 700;
-      color: #374151;
-      margin: 14px 0 9px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 14px 0 8px;
     }
 
     .section-hint {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-muted);
-    }
-
-    /* Grids & Options */
-    .dish-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
     }
 
     .day-grid {
@@ -340,70 +666,26 @@
       gap: 8px;
     }
 
-    .option-card {
-      border: 1.5px solid var(--border-soft);
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 11px 10px;
-      text-align: left;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: all 0.16s ease;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      font-family: inherit;
-    }
-
-    .option-card:active {
-      transform: scale(0.97);
-    }
-
-    .option-card.selected {
-      border-color: var(--coral-400);
-      background: #fff5f7;
-      box-shadow: 0 4px 12px rgba(255, 77, 109, 0.12);
-    }
-
-    .option-card .opt-title {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text-main);
-      line-height: 1.3;
-    }
-
-    .option-card .opt-sub {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      line-height: 1.3;
-    }
-
-    .option-card.selected .opt-sub {
-      color: #e11d48;
-      opacity: 0.85;
-    }
-
     .day-pill {
-      border: 1.5px solid var(--border-soft);
+      border: 1.5px solid var(--line-soft);
       background: #ffffff;
       border-radius: 12px;
       padding: 10px 4px;
       text-align: center;
       font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text-main);
+      font-weight: 800;
+      color: var(--ink);
       cursor: pointer;
       touch-action: manipulation;
-      transition: all 0.16s ease;
+      transition: all 0.14s ease;
       font-family: inherit;
     }
 
     .day-pill.selected {
-      border-color: var(--coral-400);
-      background: linear-gradient(135deg, #fff1f5 0%, #ffe4ec 100%);
-      color: var(--coral-600);
-      box-shadow: 0 3px 10px rgba(255, 77, 109, 0.14);
+      border: 2px solid var(--chili);
+      background: var(--chili-soft);
+      color: var(--chili-dark);
+      box-shadow: 2px 2px 0 var(--chili);
     }
 
     .list-options {
@@ -414,21 +696,21 @@
 
     .list-option {
       width: 100%;
-      border: 1.5px solid var(--border-soft);
+      border: 1.5px solid var(--line-soft);
       background: #ffffff;
       border-radius: 14px;
-      padding: 12px 14px;
+      padding: 11px 13px;
       text-align: left;
       font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
       cursor: pointer;
       touch-action: manipulation;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: all 0.16s ease;
+      transition: all 0.14s ease;
     }
 
     .list-option:active {
@@ -436,63 +718,81 @@
     }
 
     .list-option.selected {
-      border-color: var(--coral-400);
-      background: #fff5f7;
-      color: #be123c;
-      box-shadow: 0 4px 12px rgba(255, 77, 109, 0.1);
+      border: 2px solid var(--chili);
+      background: var(--chili-soft);
+      color: var(--chili-dark);
+      box-shadow: 3px 3px 0 var(--chili);
     }
 
     .check-dot {
-      width: 18px;
-      height: 18px;
+      width: 19px;
+      height: 19px;
       border-radius: 50%;
-      border: 1.5px solid #d1d5db;
+      border: 1.5px solid #cbb9a4;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 11px;
+      font-weight: 900;
       flex-shrink: 0;
       margin-left: 8px;
       color: #ffffff;
-      transition: all 0.16s ease;
+      transition: all 0.14s ease;
     }
 
     .list-option.selected .check-dot {
-      border-color: var(--coral-500);
-      background: var(--coral-500);
+      border-color: var(--chili);
+      background: var(--chili);
     }
 
     .text-input {
       width: 100%;
       margin-top: 10px;
-      padding: 11px 13px;
+      padding: 10px 12px;
       border-radius: 12px;
-      border: 1.5px solid var(--border-soft);
-      background: #fafafa;
+      border: 1.5px solid var(--line-soft);
+      background: #fffaf3;
       font-family: inherit;
-      font-size: 14px;
-      color: var(--text-main);
+      font-size: 13.5px;
+      color: var(--ink);
       outline: none;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      transition: border-color 0.18s ease, background 0.18s ease;
     }
 
     .text-input:focus {
-      border-color: var(--coral-400);
+      border-color: var(--ink);
       background: #ffffff;
     }
 
     .step-footer {
-      margin-top: 20px;
+      margin-top: 18px;
     }
 
-    /* Receipt & Quote Boxes */
+    /* Final Bistro Receipt Card */
     .receipt-card {
-      background: linear-gradient(180deg, #fff9fb 0%, #fff5f7 100%);
-      border: 1.5px dashed #fecdd8;
+      position: relative;
+      background: #fff9f0;
+      border: 2px solid var(--ink);
       border-radius: 18px;
-      padding: 16px 16px;
+      padding: 18px 15px 14px;
       text-align: left;
-      margin: 16px 0 18px;
+      margin: 14px 0 18px;
+      box-shadow: 4px 4px 0 rgba(38, 27, 23, 0.14);
+    }
+
+    .receipt-stamp {
+      position: absolute;
+      top: -11px;
+      right: 12px;
+      background: var(--card-paper);
+      color: var(--chili-dark);
+      border: 2px solid var(--chili);
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-size: 10.5px;
+      font-weight: 900;
+      transform: rotate(4deg);
+      letter-spacing: 0.03em;
     }
 
     .receipt-row {
@@ -501,8 +801,8 @@
       gap: 8px;
       font-size: 13.5px;
       line-height: 1.55;
-      padding: 5px 0;
-      border-bottom: 1px dashed rgba(254, 205, 216, 0.7);
+      padding: 6px 0;
+      border-bottom: 1.5px dashed #e7d7c3;
     }
 
     .receipt-row:last-child {
@@ -510,71 +810,67 @@
       padding-bottom: 0;
     }
 
-    .receipt-row:first-child {
+    .receipt-row:first-of-type {
       padding-top: 0;
     }
 
     .receipt-key {
-      color: #6b7280;
-      font-weight: 600;
+      color: var(--ink-sub);
+      font-weight: 700;
       flex-shrink: 0;
-      min-width: 68px;
+      min-width: 66px;
     }
 
     .receipt-val {
-      color: var(--text-main);
-      font-weight: 700;
+      color: var(--ink);
+      font-weight: 800;
       word-break: break-word;
     }
 
     .quote-box {
-      background: #f9fafb;
-      border: 1.5px dashed #e5e7eb;
+      background: #fff9f0;
+      border: 1.5px dashed var(--ink);
       border-radius: 16px;
-      padding: 14px 15px;
+      padding: 13px 14px;
       font-size: 13.5px;
       line-height: 1.65;
-      color: #374151;
+      color: var(--ink);
       text-align: left;
-      margin: 14px 0 18px;
+      margin: 12px 0 16px;
       user-select: text;
     }
 
     .raw-copy-box {
       margin-top: 10px;
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
+      background: #fff9f0;
+      border: 1.5px solid var(--ink);
       border-radius: 12px;
       padding: 10px 12px;
       font-size: 12.5px;
       line-height: 1.55;
-      color: #4b5563;
+      color: var(--ink);
       text-align: left;
       white-space: pre-wrap;
       user-select: all;
     }
 
-    .hidden {
-      display: none !important;
-    }
-
-    /* Toast */
     .toast {
       position: fixed;
       top: 22px;
       left: 50%;
       transform: translateX(-50%) translateY(-16px);
-      background: rgba(31, 35, 41, 0.9);
-      color: #ffffff;
+      background: var(--ink);
+      color: var(--sticker-yellow);
+      border: 1.5px solid var(--sticker-yellow);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 800;
       padding: 9px 16px;
       border-radius: 999px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 8px 20px rgba(38, 27, 23, 0.24);
       z-index: 100;
       opacity: 0;
       pointer-events: none;
-      transition: all 0.24s ease;
+      transition: all 0.22s ease;
       max-width: 88vw;
       text-align: center;
     }
@@ -589,29 +885,48 @@
   <canvas id="confetti-canvas"></canvas>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <main class="card" id="app-card">
-    <div class="top-bar-wrap">
-      <div class="top-bar-fill" id="progress-fill"></div>
+  <main class="ticket-card" id="app-card">
+    <div class="ticket-head">
+      <span class="brand-tag">
+        <span class="brand-dot"></span>
+        <span>🌶️ XUFU BISTRO · 两人局</span>
+      </span>
+      <span class="status-badge" id="status-badge">待赴约</span>
     </div>
-    <div id="view-root"></div>
+
+    <div class="ticket-divider" aria-hidden="true">
+      <span class="notch-mask-left"></span>
+      <span class="notch notch-left"></span>
+      <div class="ticket-perforation"></div>
+      <span class="notch-mask-right"></span>
+      <span class="notch notch-right"></span>
+    </div>
+
+    <div class="progress-track" id="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div class="ticket-body" id="view-root"></div>
   </main>
 
   <script>
     (function () {
+      const MAX_DISHES = 3;
+
       const REJECT_STAGES = [
         {
           emoji: "😋",
-          float: "🌶️",
-          pill: "一份认真又馋人的饭局邀请",
+          sticker: "两人干饭",
+          pill: "两人干饭专线 · 正式邀约",
           title: "我可以约你\n去吃续福吗？",
-          sub: "续福·川菜走起！缺你一个就凑不齐大桌点菜啦～",
+          sub: "续福·川菜走起！咱俩两个人吃，挑 3 道招牌菜刚刚好，香迷糊～",
           yes: "可以呀",
-          yesBadge: "🥢",
+          yesBadge: "🥢 走起",
           no: "这次不行"
         },
         {
           emoji: "🥺",
-          float: "🍗",
+          sticker: "急需搭子",
           pill: "饭搭子紧急呼叫 (1/6)",
           title: "真不考虑一下吗？",
           sub: "续福的辣子鸡和吊龙都在喊你的名字了，就差你这一双筷子！",
@@ -620,7 +935,7 @@
         },
         {
           emoji: "🥹",
-          float: "✨",
+          sticker: "随时可约",
           pill: "打工人续命指南 (2/6)",
           title: "干饭怎么能等下辈子！",
           sub: "平时这么辛苦，必须用一顿热辣川菜犒劳一下，周几都听你的，再想想？",
@@ -629,7 +944,7 @@
         },
         {
           emoji: "🤤",
-          float: "🍡",
+          sticker: "甜蜜暴击",
           pill: "美食暴击预警 (3/6)",
           title: "拿红糖汤圆诱惑你",
           sub: "麻婆豆腐配大米饭，再来碗糯叽叽的红糖汤圆解辣…真不馋吗？",
@@ -638,16 +953,16 @@
         },
         {
           emoji: "😤",
-          float: "🔥",
+          sticker: "三菜成团",
           pill: "战略合作伙伴 (4/6)",
-          title: "饭搭子怎么能缺席！",
-          sub: "少你一个我们就得少点俩硬菜，这波血亏啊！给个面子嘛～",
+          title: "两人局怎么能缺席！",
+          sub: "一个人去续福根本点不了几个菜，咱俩刚好凑齐三道招牌！给个面子嘛～",
           yes: "行行行，我去",
           no: "铁了心不去"
         },
         {
           emoji: "🫠",
-          float: "🎫",
+          sticker: "拿号狂魔",
           pill: "卑微拿号承诺 (5/6)",
           title: "我提前去排队占座行不？",
           sub: "续福饭点人多，我负责提前去拿号，你定好时间直接空降开炫！",
@@ -656,7 +971,7 @@
         },
         {
           emoji: "🫡",
-          float: "🙏",
+          sticker: "最后机会",
           pill: "最后一次挽留 (6/6)",
           title: "最后一次真诚发问！",
           sub: "再点下面那个我就体面退场，绝不死缠烂打，真的不再拯救一下这顿川菜吗？",
@@ -666,14 +981,31 @@
       ];
 
       const DISHES = [
-        { name: "胸口朥油炒吊龙", icon: "🥩", desc: "锅气十足巨香" },
-        { name: "辣子鸡", icon: "🌶️", desc: "外酥里嫩干香" },
-        { name: "蒜泥白肉", icon: "🥓", desc: "红油蒜香解腻" },
-        { name: "烧椒豆花牛肉", icon: "🍲", desc: "滑嫩入味绝配" },
-        { name: "鱼香肉丝", icon: "🥢", desc: "经典下饭神菜" },
-        { name: "麻婆豆腐", icon: "🥘", desc: "麻辣鲜香干两碗" },
-        { name: "回锅肉", icon: "🍖", desc: "川菜灵魂必点" },
-        { name: "红糖汤圆", icon: "🍡", desc: "解辣糯叽叽" }
+        // 🔥 招牌硬菜 (6)
+        { name: "胸口朥油炒吊龙", icon: "🥩", desc: "锅气顶流进店必点", category: "hard" },
+        { name: "辣子鸡", icon: "🌶️", desc: "外酥里嫩干香上头", category: "hard" },
+        { name: "鲜椒蛙蛙", icon: "🐸", desc: "青花椒鲜辣超爽口", category: "hard" },
+        { name: "水煮牛肉", icon: "🍲", desc: "滑嫩入味麻辣过瘾", category: "hard" },
+        { name: "蒜泥白肉", icon: "🥓", desc: "红油蒜香肥而不腻", category: "hard" },
+        { name: "回锅肉", icon: "🍖", desc: "经典川味灵魂担当", category: "hard" },
+        // 🥢 下饭神菜 (5)
+        { name: "鱼香肉丝", icon: "🥢", desc: "酸甜咸辣干饭王", category: "rice" },
+        { name: "麻婆豆腐", icon: "🥘", desc: "麻辣烫鲜炫两碗饭", category: "rice" },
+        { name: "粉蒸牛肉", icon: "🥩", desc: "软糯鲜香米粉入味", category: "rice" },
+        { name: "口水鸡", icon: "🍗", desc: "鲜嫩红油开胃凉菜", category: "rice" },
+        { name: "番茄炒鸡蛋", icon: "🍳", desc: "温和下饭解辣神器", category: "rice" },
+        // 🥬 素菜&解辣 (4)
+        { name: "烧椒豆花", icon: "🫑", desc: "焦香滑嫩豆香四溢", category: "fresh" },
+        { name: "川北凉粉", icon: "🍜", desc: "Q弹爽滑红油花生", category: "fresh" },
+        { name: "爆炒时蔬/四季豆", icon: "🥬", desc: "清爽脆嫩解腻必备", category: "fresh" },
+        { name: "红糖汤圆", icon: "🍡", desc: "糯叽叽解辣收尾王", category: "fresh" }
+      ];
+
+      const CATEGORIES = [
+        { id: "all", label: "全部 (15)" },
+        { id: "hard", label: "🔥 硬菜 (6)" },
+        { id: "rice", label: "🥢 下饭 (5)" },
+        { id: "fresh", label: "🥬 素菜甜品 (4)" }
       ];
 
       const SPICE_LEVELS = [
@@ -708,12 +1040,13 @@
         "✍️ 自定义碰头方式"
       ];
 
-      const DECLINE_COPY_TEXT = "收到你的续福干饭邀请啦！最近确实有点抽不开身，这次先遗憾缺席～ 等我空下来咱们一定补上这顿续福川菜！🌶️🙏";
+      const DECLINE_COPY_TEXT = "收到你的续福干饭邀请啦！最近确实有点抽不开身，这次先遗憾缺席～ 等我空下来咱们俩一定补上这顿续福川菜！🌶️🙏";
 
       const state = {
         stage: "invite", // invite | declined | confirm | plan1 | plan2 | plan3 | plan4 | summary
         rejectCount: 0,
         dishes: [],
+        dishCategory: "all",
         dishNote: "",
         spice: "🌶️🌶️ 正常中辣刚刚好",
         afterPlans: ["🧋 整杯奶茶/咖啡解辣"],
@@ -728,7 +1061,9 @@
       };
 
       const viewRoot = document.getElementById("view-root");
+      const progressTrack = document.getElementById("progress-track");
       const progressFill = document.getElementById("progress-fill");
+      const statusBadge = document.getElementById("status-badge");
       const toastEl = document.getElementById("toast");
       let toastTimer = null;
 
@@ -754,18 +1089,38 @@
         return str.replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F\u200D🌶️🥢🔥🍡🧋🚶🎬🏠🕛🌆🌙🌃✍️📍🚇🏃🚗]+\s*/u, "").trim();
       }
 
-      function updateProgressBar() {
-        const map = {
-          invite: "35%",
-          declined: "100%",
-          confirm: "20%",
-          plan1: "40%",
-          plan2: "60%",
-          plan3: "80%",
-          plan4: "95%",
-          summary: "100%"
+      function getDishIcon(name) {
+        const found = DISHES.find((d) => d.name === name);
+        return found ? found.icon : "🍽️";
+      }
+
+      function updateChrome() {
+        const badgeMap = {
+          invite: { text: "待赴约", cls: "" },
+          declined: { text: "下次约", cls: "" },
+          confirm: { text: "已锁定", cls: "active" },
+          plan1: { text: "点单 1/4", cls: "active" },
+          plan2: { text: "点单 2/4", cls: "active" },
+          plan3: { text: "点单 3/4", cls: "active" },
+          plan4: { text: "点单 4/4", cls: "active" },
+          summary: { text: "已出票 ✓", cls: "done" }
         };
-        progressFill.style.width = map[state.stage] || "50%";
+        const b = badgeMap[state.stage] || badgeMap.invite;
+        statusBadge.textContent = b.text;
+        statusBadge.className = "status-badge" + (b.cls ? " " + b.cls : "");
+
+        const progMap = {
+          plan1: "25%",
+          plan2: "50%",
+          plan3: "75%",
+          plan4: "100%"
+        };
+        if (progMap[state.stage]) {
+          progressTrack.classList.add("visible");
+          progressFill.style.width = progMap[state.stage];
+        } else {
+          progressTrack.classList.remove("visible");
+        }
       }
 
       function setStage(nextStage, withConfetti = false) {
@@ -808,11 +1163,11 @@
         const spiceText = stripLeadingEmoji(state.spice);
         const afterText = state.afterPlans.map(stripLeadingEmoji).join("、");
         const lines = [
-          "🎉 我答应去吃续福啦！（绝不反悔版）",
+          "🎉 咱俩去吃续福正式敲定啦！（绝不反悔版）",
           `📅 时间：${day} ${time}`,
           "📍 地点：续福·川菜（万景国际）",
           `🤝 碰头：${meetup}`,
-          `🥢 想点的菜：${dishesText}`,
+          `🥢 3道想点：${dishesText}`,
           `🌶️ 辣度：${spiceText}`,
           `✨ 饭后安排：${afterText}`
         ];
@@ -866,23 +1221,23 @@
       function renderInvite() {
         const idx = Math.min(state.rejectCount, REJECT_STAGES.length - 1);
         const data = REJECT_STAGES[idx];
-        const yesScale = Math.min(1 + state.rejectCount * 0.045, 1.2);
+        const yesScale = Math.min(1 + state.rejectCount * 0.04, 1.18);
         const noScale = Math.max(1 - state.rejectCount * 0.04, 0.8);
         const noOpacity = Math.max(1 - state.rejectCount * 0.07, 0.65);
 
         viewRoot.innerHTML = `
           <div class="center-box stage-enter">
-            <div class="avatar-wrap">
-              <div class="avatar-halo">${data.emoji}</div>
-              <span class="avatar-float">${data.float}</span>
+            <div class="emblem-wrap">
+              <div class="emblem-circle">${data.emoji}</div>
+              <span class="emblem-sticker">${escapeHtml(data.sticker)}</span>
             </div>
             <div class="pill-tag">${escapeHtml(data.pill)}</div>
             <h1 class="hero-title">${escapeHtml(data.title)}</h1>
             <p class="hero-sub">${escapeHtml(data.sub)}</p>
             <div class="btn-stack">
-              <button class="btn btn-primary" id="btn-yes" style="transform: scale(${yesScale});">
+              <button class="btn btn-primary ${data.yesBadge ? "stacked" : ""}" id="btn-yes" style="transform: scale(${yesScale});">
                 <span>${escapeHtml(data.yes)}</span>
-                ${data.yesBadge ? `<span class="btn-mini-badge">${data.yesBadge}</span>` : ""}
+                ${data.yesBadge ? `<span class="btn-mini-badge">${escapeHtml(data.yesBadge)}</span>` : ""}
               </button>
               <button class="btn btn-secondary" id="btn-no" style="transform: scale(${noScale}); opacity: ${noOpacity};">
                 ${escapeHtml(data.no)}
@@ -908,14 +1263,14 @@
       function renderDeclined() {
         viewRoot.innerHTML = `
           <div class="center-box stage-enter">
-            <div class="avatar-wrap">
-              <div class="avatar-halo">🫶</div>
-              <span class="avatar-float">✨</span>
+            <div class="emblem-wrap">
+              <div class="emblem-circle">🫶</div>
+              <span class="emblem-sticker">准假条</span>
             </div>
             <div class="pill-tag">尊重饭搭子的决定</div>
             <h1 class="hero-title">好吧，这次准你请假！</h1>
-            <p class="hero-sub">没事没事，忙正事和休息要紧～ 下次有空一定补上这顿续福！</p>
-            <div class="quote-box" id="decline-quote">${escapeHtml(DECLINE_COPY_TEXT)}</div>
+            <p class="hero-sub">没事没事，忙正事和休息要紧～ 下次有空咱们一定补上这顿续福！</p>
+            <div class="quote-box">${escapeHtml(DECLINE_COPY_TEXT)}</div>
             <div class="btn-stack">
               <button class="btn btn-primary full" id="btn-copy-decline">
                 ${state.copied ? "✅ 已复制！快去微信发给我吧" : "📋 复制这段回复发微信"}
@@ -947,15 +1302,15 @@
       function renderConfirm() {
         viewRoot.innerHTML = `
           <div class="center-box stage-enter">
-            <div class="avatar-wrap">
-              <div class="avatar-halo">😆</div>
-              <span class="avatar-float">🎉</span>
+            <div class="emblem-wrap">
+              <div class="emblem-circle">😆</div>
+              <span class="emblem-sticker">VIP饭搭子</span>
             </div>
-            <div class="pill-tag">续福饭搭子已锁定</div>
+            <div class="pill-tag">续福两人局已锁定</div>
             <h1 class="hero-title">耶！那说好咯～</h1>
-            <p class="hero-sub">点下确认就不能临时放鸽子反悔啦！接下来花 20 秒选选想吃的菜和周几去～</p>
+            <p class="hero-sub">点下确认就不能临时放鸽子反悔啦！接下来花 20 秒挑 3 道菜和周几去～</p>
             <div class="btn-stack">
-              <button class="btn btn-primary full" id="btn-start-plan">绝不反悔，开始点单 🌶️</button>
+              <button class="btn btn-primary full" id="btn-start-plan">绝不反悔，开始点菜 🌶️</button>
               <button class="btn btn-secondary full" id="btn-hesitate">等等，我再犹豫1秒</button>
             </div>
           </div>
@@ -971,10 +1326,39 @@
       }
 
       function renderPlan1() {
-        const dishesHtml = DISHES.map((dish) => {
-          const selected = state.dishes.includes(dish.name) ? "selected" : "";
+        const traySlotsHtml = [0, 1, 2].map((idx) => {
+          const name = state.dishes[idx];
+          if (name) {
+            const icon = getDishIcon(name);
+            const shortName = name.length > 6 ? name.slice(0, 6) + "…" : name;
+            return `
+              <button type="button" class="tray-slot filled" data-remove-dish="${escapeHtml(name)}" title="点击移除 ${escapeHtml(name)}">
+                <span>${icon}${escapeHtml(shortName)}</span>
+                <span>×</span>
+              </button>
+            `;
+          }
+          return `<div class="tray-slot empty">空位 ${idx + 1}</div>`;
+        }).join("");
+
+        const tabsHtml = CATEGORIES.map((cat) => {
+          const active = state.dishCategory === cat.id ? "active" : "";
           return `
-            <button type="button" class="option-card ${selected}" data-dish="${escapeHtml(dish.name)}">
+            <button type="button" class="cat-tab ${active}" data-cat="${cat.id}">
+              ${escapeHtml(cat.label)}
+            </button>
+          `;
+        }).join("");
+
+        const visibleDishes = state.dishCategory === "all"
+          ? DISHES
+          : DISHES.filter((d) => d.category === state.dishCategory);
+
+        const dishesHtml = visibleDishes.map((dish) => {
+          const selected = state.dishes.includes(dish.name);
+          return `
+            <button type="button" class="dish-card ${selected ? "selected" : ""}" data-dish="${escapeHtml(dish.name)}">
+              ${selected ? `<span class="stamp-check">点了 ✓</span>` : ""}
               <span class="opt-title">${dish.icon} ${escapeHtml(dish.name)}</span>
               <span class="opt-sub">${escapeHtml(dish.desc)}</span>
             </button>
@@ -987,17 +1371,30 @@
               <button type="button" class="back-btn" id="btn-back">← 上一步</button>
               <span class="step-badge">1 / 4</span>
             </div>
-            <h2 class="step-title">先选你想吃的续福招牌菜</h2>
-            <p class="step-desc">选择 1~4 道最馋的（已选 ${state.dishes.length}/4），回头再看人数加菜～</p>
-            <div class="dish-grid">${dishesHtml}</div>
+            <h2 class="step-title">选 3 道续福招牌菜</h2>
+            <p class="step-desc">咱俩两个人吃，挑 3 道菜刚刚好（已选 ${state.dishes.length}/${MAX_DISHES}）</p>
+
+            <div class="tray-box">
+              <div class="tray-top">
+                <span class="tray-title">🥢 已选托盘（点击可取消）</span>
+                <button type="button" class="combo-btn" id="btn-random-combo">🎲 帮我搭3道</button>
+              </div>
+              <div class="tray-slots">${traySlotsHtml}</div>
+            </div>
+
+            <div class="cat-tabs">${tabsHtml}</div>
+
+            <div class="dish-grid" id="dish-grid">${dishesHtml}</div>
+
             <input
               type="text"
               class="text-input"
               id="dish-note-input"
               maxlength="40"
-              placeholder="还有别的想吃的菜 / 忌口吗？（选填，如：不要香菜）"
+              placeholder="还有啥想加的菜 / 忌口？（选填，如：不要香菜）"
               value="${escapeHtml(state.dishNote)}"
             />
+
             <div class="step-footer">
               <button type="button" class="btn btn-primary full" id="btn-next">选好了，下一步 →</button>
             </div>
@@ -1006,6 +1403,31 @@
 
         document.getElementById("btn-back").addEventListener("click", () => setStage("confirm"));
 
+        document.getElementById("btn-random-combo").addEventListener("click", () => {
+          const pickRandom = (cat) => {
+            const list = DISHES.filter((d) => d.category === cat);
+            return list[Math.floor(Math.random() * list.length)].name;
+          };
+          state.dishes = [pickRandom("hard"), pickRandom("rice"), pickRandom("fresh")];
+          showToast("已按「1硬菜 + 1下饭 + 1解辣」帮你配好啦！");
+          render();
+        });
+
+        viewRoot.querySelectorAll("[data-remove-dish]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const name = btn.getAttribute("data-remove-dish");
+            state.dishes = state.dishes.filter((d) => d !== name);
+            render();
+          });
+        });
+
+        viewRoot.querySelectorAll("[data-cat]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.dishCategory = btn.getAttribute("data-cat");
+            render();
+          });
+        });
+
         viewRoot.querySelectorAll("[data-dish]").forEach((btn) => {
           btn.addEventListener("click", () => {
             const name = btn.getAttribute("data-dish");
@@ -1013,8 +1435,8 @@
             if (idx > -1) {
               state.dishes.splice(idx, 1);
             } else {
-              if (state.dishes.length >= 4) {
-                showToast("最多先选 4 道招牌菜，留点肚子嘛～");
+              if (state.dishes.length >= MAX_DISHES) {
+                showToast("两个人吃 3 道菜刚刚好，想换的话点掉一个再选～");
                 return;
               }
               state.dishes.push(name);
@@ -1023,8 +1445,7 @@
           });
         });
 
-        const noteInput = document.getElementById("dish-note-input");
-        noteInput.addEventListener("input", (e) => {
+        document.getElementById("dish-note-input").addEventListener("input", (e) => {
           state.dishNote = e.target.value;
         });
 
@@ -1265,7 +1686,7 @@
             ` : ""}
 
             <div class="step-footer">
-              <button type="button" class="btn btn-primary full" id="btn-finish">生成干饭清单 ✨</button>
+              <button type="button" class="btn btn-primary full" id="btn-finish">打印干饭通行证 🎫</button>
             </div>
           </div>
         `;
@@ -1306,15 +1727,16 @@
 
         viewRoot.innerHTML = `
           <div class="center-box stage-enter">
-            <div class="avatar-wrap">
-              <div class="avatar-halo">🎉</div>
-              <span class="avatar-float">🌶️</span>
+            <div class="emblem-wrap">
+              <div class="emblem-circle">🎉</div>
+              <span class="emblem-sticker">出票成功</span>
             </div>
-            <div class="pill-tag">续福干饭协议已生效</div>
+            <div class="pill-tag">续福干饭通行证已签发</div>
             <h1 class="hero-title">搞定！续福不见不散！</h1>
             <p class="hero-sub">点击下方复制，直接粘贴发我微信就敲定啦～</p>
 
             <div class="receipt-card">
+              <span class="receipt-stamp">两人成团 · 绝不反悔</span>
               <div class="receipt-row">
                 <span class="receipt-key">📅 时间</span>
                 <span class="receipt-val">${escapeHtml(day)} · ${escapeHtml(time)}</span>
@@ -1328,7 +1750,7 @@
                 <span class="receipt-val">${escapeHtml(meetup)}</span>
               </div>
               <div class="receipt-row">
-                <span class="receipt-key">🥢 想吃</span>
+                <span class="receipt-key">🥢 3道想点</span>
                 <span class="receipt-val">${escapeHtml(dishesText)}</span>
               </div>
               <div class="receipt-row">
@@ -1388,7 +1810,7 @@
       }
 
       function render() {
-        updateProgressBar();
+        updateChrome();
         switch (state.stage) {
           case "invite":
             renderInvite();
@@ -1431,7 +1853,7 @@
       resizeCanvas();
 
       function launchConfetti() {
-        const colors = ["#ff6b81", "#ff4d6d", "#c084fc", "#fbbf24", "#fb7185", "#34d399"];
+        const colors = ["#ee4b3b", "#fde047", "#f59e0b", "#261b17", "#fb7185", "#34d399"];
         particles = [];
         for (let i = 0; i < 65; i++) {
           particles.push({
